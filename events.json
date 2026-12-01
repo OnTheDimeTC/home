@@ -14,7 +14,7 @@
       "colorTheme": "custom",
       "headingColor": "#013a1e",
       "accentColor": "#901514",
-      "buttonColor": "#013a1e"
+      "buttonColor": "#901514"
     },
     {
       "name": "Hill For Gill ",
@@ -29,7 +29,7 @@
       "colorTheme": "custom",
       "headingColor": "#03376c",
       "accentColor": "#49a134",
-      "buttonColor": "#03376c"
+      "buttonColor": "#49a134"
     }
   ]
 }
