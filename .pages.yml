@@ -186,3 +186,164 @@ content:
               - { name: image, label: Opportunity image (optional), type: image }
               - { name: description, label: Description, type: text }
               - { name: subject, label: Email inquiry subject, type: string }
+
+  - name: tmn_festival_guide
+    label: The Merriest Night Festival Guide
+    type: file
+    path: tmn/guide.json
+    format: json
+    fields:
+      - name: sections
+        label: "Show or hide sections"
+        type: object
+        fields:
+          - name: program
+            label: "Festival Program"
+            type: boolean
+            default: true
+          - name: maps
+            label: "Festivities Maps"
+            type: boolean
+            default: true
+          - name: vendors
+            label: "North Pole Mainstreet"
+            type: boolean
+            default: true
+          - name: food
+            label: "Food & Refreshments"
+            type: boolean
+            default: true
+          - name: races
+            label: "Races & Course Maps"
+            type: boolean
+            default: true
+          - name: results
+            label: "Live Race Results"
+            type: boolean
+            default: true
+          - name: announcements
+            label: "Festival Announcements"
+            type: boolean
+            default: true
+      - name: schedule
+        label: "Schedule (drag to reorder entries with the same start time)"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{start} · {title}"
+        fields:
+          - name: start
+            label: "Start in Eastern Time (24-hour HH:MM)"
+            type: string
+            required: true
+            pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          - name: end
+            label: "End in Eastern Time (24-hour HH:MM, when confirmed)"
+            type: string
+            pattern: "^$|^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          - name: title
+            label: "Activity title"
+            type: string
+            required: true
+          - name: location
+            label: "Location"
+            type: string
+          - name: description
+            label: "Details"
+            type: text
+          - name: major
+            label: "Highlight this activity"
+            type: boolean
+          - name: race
+            label: "Show in race start times"
+            type: boolean
+      - name: festivalMaps
+        label: "Festivities maps"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Map title"
+            type: string
+            required: true
+          - name: image
+            label: "Upload map"
+            type: image
+          - name: description
+            label: "Text directions or map description"
+            type: text
+          - name: mainstreet
+            label: "Use for the North Pole Mainstreet shortcut"
+            type: boolean
+      - name: vendors
+        label: "North Pole Mainstreet vendors"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "#{locationNumber} · {name}"
+        fields:
+          - name: locationNumber
+            label: "Location number"
+            type: number
+            required: true
+          - name: name
+            label: "Name"
+            type: string
+            required: true
+          - name: description
+            label: "What they sell"
+            type: text
+      - name: food
+        label: "Food and drink vendors"
+        type: object
+        list: true
+        fields:
+          - name: locationNumber
+            label: "Location number"
+            type: number
+            required: true
+          - name: name
+            label: "Name"
+            type: string
+            required: true
+          - name: description
+            label: "What they sell"
+            type: text
+          - name: street
+            label: "Street (use North Pole Mainstreet to also list in the directory)"
+            type: string
+      - name: hotChocolate
+        label: "Complimentary hot chocolate text"
+        type: text
+      - name: raceNote
+        label: "Race note"
+        type: text
+      - name: courseMaps
+        label: "Race course maps"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Map title"
+            type: string
+            required: true
+          - name: image
+            label: "Upload map"
+            type: image
+          - name: description
+            label: "Text directions or map description"
+            type: text
+      - name: announcements
+        label: "Festival announcements"
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: "Show this announcement"
+            type: boolean
+          - name: message
+            label: "Announcement"
+            type: text
+            required: true

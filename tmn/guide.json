@@ -1,0 +1,239 @@
+{
+  "sections": {
+    "program": true,
+    "maps": true,
+    "vendors": true,
+    "food": true,
+    "races": true,
+    "results": true,
+    "announcements": true
+  },
+  "announcements": [],
+  "schedule": [
+    {
+      "start": "13:30",
+      "title": "Check-in and race-day registration opens",
+      "location": "The Workshop · 22 Workshop Way",
+      "description": "Cash only. Bring exact change. 5K $40, Youth Mile $30, Mile Walk and Daisy’s Reindeer Run $25 each."
+    },
+    {
+      "start": "14:30",
+      "title": "Holiday market opens for race participants",
+      "location": "North Pole Mainstreet",
+      "description": "Many vendors are cash only."
+    },
+    {
+      "start": "15:00",
+      "title": "Daisy’s Reindeer Run",
+      "location": "17 North Pole Mainstreet",
+      "race": true
+    },
+    {
+      "start": "15:15",
+      "title": "The Merriest Night 5K",
+      "location": "17 North Pole Mainstreet",
+      "race": true
+    },
+    {
+      "start": "15:20",
+      "title": "Mile Youth Run & Walk",
+      "location": "The Rotunda · 23 Rotunda Road",
+      "race": true
+    },
+    {
+      "start": "15:30",
+      "title": "Hot chocolate and food service begins",
+      "location": "North Pole Mainstreet and Workshop Way"
+    },
+    {
+      "start": "15:30",
+      "title": "Holiday market opens to the public",
+      "location": "North Pole Mainstreet",
+      "description": "Many vendors are cash only."
+    },
+    {
+      "start": "15:45",
+      "title": "Ornament crafting station opens",
+      "location": "The Workshop · 22 Workshop Way"
+    },
+    {
+      "start": "16:00",
+      "title": "Mini-games open",
+      "location": "North Pole Playground · 20 Snowday Boulevard"
+    },
+    {
+      "start": "16:20",
+      "title": "Tree-lighting ceremony",
+      "location": "The Workshop · 22 Workshop Way",
+      "major": true
+    },
+    {
+      "start": "16:30",
+      "title": "Awards ceremony",
+      "location": "The Workshop · 22 Workshop Way",
+      "major": true
+    },
+    {
+      "start": "16:45",
+      "title": "Pavilion opens for eating, resting and gathering",
+      "location": "The Workshop · 22 Workshop Way"
+    },
+    {
+      "start": "16:45",
+      "title": "Holiday craft activities",
+      "location": "The Workshop · 22 Workshop Way"
+    },
+    {
+      "start": "17:15",
+      "title": "Children’s book reading",
+      "location": "The Workshop · 22 Workshop Way"
+    },
+    {
+      "start": "17:30",
+      "title": "Holiday movie screening begins",
+      "location": "The Rotunda · 23 Rotunda Road"
+    },
+    {
+      "start": "19:00",
+      "title": "Closing ceremony",
+      "location": "The Workshop · 22 Workshop Way"
+    }
+  ],
+  "festivalMaps": [
+    {
+      "title": "Festival grounds",
+      "image": "/assets/uploads/tmn/festival-grounds.jpg",
+      "description": "The Workshop at 22 Workshop Way, The Rotunda at 23 Rotunda Road, and North Pole Playground at 20 Snowday Boulevard. Restrooms are at the rear of the pavilion at The Workshop. Photo spots are at the tree at The Workshop and the finish at The Rotunda."
+    },
+    {
+      "title": "North Pole Mainstreet",
+      "image": "/assets/uploads/tmn/north-pole-mainstreet.jpg",
+      "description": "Detail from the festival grounds map. See the vendor directory for assigned numbers.",
+      "mainstreet": true
+    }
+  ],
+  "vendors": [
+    {
+      "locationNumber": 1,
+      "name": "Gardner Crafts",
+      "description": "Pink Lotus Boutique and My Eclectic Cottage"
+    },
+    {
+      "locationNumber": 2,
+      "name": "Dirty Doughnuts",
+      "description": "Doughnuts and baked goods"
+    },
+    {
+      "locationNumber": 3,
+      "name": "Phily Phasion",
+      "description": "Sports apparel and accessories"
+    },
+    {
+      "locationNumber": 4,
+      "name": "Finger Knitting With Love",
+      "description": "Finger knitting"
+    },
+    {
+      "locationNumber": 5,
+      "name": "Whicks & Whiskers",
+      "description": "Candles"
+    },
+    {
+      "locationNumber": 6,
+      "name": "Wild Pine & Whiskey",
+      "description": "Apparel and gifts"
+    },
+    {
+      "locationNumber": 7,
+      "name": "Amma’s Craft Creations",
+      "description": "Holiday decor"
+    },
+    {
+      "locationNumber": 8,
+      "name": "Patt RND",
+      "description": "Wood crafts"
+    },
+    {
+      "locationNumber": 9,
+      "name": "The Crafting Crow",
+      "description": "Crochet"
+    },
+    {
+      "locationNumber": 10,
+      "name": "Kelly’s BBQ Sauce",
+      "description": "BBQ sauce"
+    },
+    {
+      "locationNumber": 11,
+      "name": "All About The Freeze",
+      "description": "Freeze-dried candy"
+    },
+    {
+      "locationNumber": 12,
+      "name": "Nicole’s Glass Blowing",
+      "description": "Blown glass"
+    },
+    {
+      "locationNumber": 13,
+      "name": "EnGAGEing Creations",
+      "description": ""
+    },
+    {
+      "locationNumber": 14,
+      "name": "Slime Sisters",
+      "description": ""
+    },
+    {
+      "locationNumber": 15,
+      "name": "Rose’s Quilts, Sewing, and More!",
+      "description": "Quilts and sewing"
+    },
+    {
+      "locationNumber": 16,
+      "name": "Baked Goods by Victoria",
+      "description": "Baked goods"
+    },
+    {
+      "locationNumber": 19,
+      "name": "I Believe! I Believe!",
+      "description": "A children’s Christmas book by Raymond Dlug"
+    }
+  ],
+  "food": [
+    {
+      "locationNumber": 0,
+      "street": "North Pole Mainstreet",
+      "name": "Three Little Birds Cafe",
+      "description": "Café food and refreshments"
+    },
+    {
+      "locationNumber": 17,
+      "street": "North Pole Mainstreet",
+      "name": "Sapori Di Marisa Pizza",
+      "description": "Pizza"
+    },
+    {
+      "locationNumber": 18,
+      "street": "Workshop Way",
+      "name": "Travelin’ Tom’s Coffee Truck",
+      "description": "Coffee"
+    }
+  ],
+  "hotChocolate": "Every registered participant receives one complimentary specialty hot chocolate with their bib.",
+  "raceNote": "Wear your best holiday apparel for Daisy’s Dashing Dress-Up Contest!",
+  "courseMaps": [
+    {
+      "title": "5K course map",
+      "image": "/assets/uploads/tmn/course.jpg",
+      "description": "Start at 17 North Pole Mainstreet. Follow green for the first counterclockwise pavement loop, red clockwise toward the woods, orange then cyan for the two woods loops, white for the second counterclockwise pavement loop, and blue for the finish loop."
+    },
+    {
+      "title": "Mile course map",
+      "description": "Map coming soon."
+    },
+    {
+      "title": "Daisy’s Reindeer Run course map",
+      "description": "Map coming soon."
+    }
+  ]
+}
