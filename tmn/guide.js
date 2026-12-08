@@ -1,4 +1,4 @@
-import { displayTime, orderedSchedule, scheduleStatus } from './schedule.mjs';
+import { displayTime, orderedSchedule, scheduleStatus } from './schedule.js';
 
 const select = selector => document.querySelector(selector);
 const make = (tag, text, className) => {
