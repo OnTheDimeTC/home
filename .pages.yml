@@ -258,6 +258,11 @@ content:
           - name: race
             label: "Show in race start times"
             type: boolean
+      - name: googleFestivalMap
+        label: "Public Google My Maps festival map (optional)"
+        description: "Paste the public Google My Maps sharing URL to show festival locations on Google Maps."
+        type: string
+        pattern: '^$|^https://(www\.)?google\.com/maps/d/.+$'
       - name: festivalMaps
         label: "Festivities maps"
         type: object

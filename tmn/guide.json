@@ -99,6 +99,7 @@
       "location": "The Workshop · 22 Workshop Way"
     }
   ],
+  "googleFestivalMap": "",
   "festivalMaps": [
     {
       "title": "Festival grounds",
@@ -176,12 +177,12 @@
     {
       "locationNumber": 13,
       "name": "EnGAGEing Creations",
-      "description": ""
+      "description": "Home decor, trinkets, and other items"
     },
     {
       "locationNumber": 14,
       "name": "Slime Sisters",
-      "description": ""
+      "description": "Slime products"
     },
     {
       "locationNumber": 15,
@@ -226,14 +227,6 @@
       "title": "5K course map",
       "image": "/assets/uploads/tmn/course.jpg",
       "description": "Start at 17 North Pole Mainstreet. Follow green for the first counterclockwise pavement loop, red clockwise toward the woods, orange then cyan for the two woods loops, white for the second counterclockwise pavement loop, and blue for the finish loop."
-    },
-    {
-      "title": "Mile course map",
-      "description": "Map coming soon."
-    },
-    {
-      "title": "Daisy’s Reindeer Run course map",
-      "description": "Map coming soon."
     }
   ]
 }

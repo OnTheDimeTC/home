@@ -233,6 +233,13 @@ async function init() {
     if (enabled('maps')) {
       const section = addSection('maps', 'Festivities Maps', 'Festivities Maps');
       mapList(section, maps.length ? maps : [{ title: 'Festival grounds' }], true);
+      const googleLinks = make('div', '', 'map-links');
+      googleLinks.append(makeLink('Find Timber Creek Park on Google Maps',
+        'https://www.google.com/maps/search/?api=1&query=Timber+Creek+Park%2C+1701+Chews+Landing+Road%2C+Blackwood%2C+NJ'));
+      if (/^https:\/\/(?:www\.)?google\.com\/maps\/d\//i.test(data.googleFestivalMap || '')) {
+        googleLinks.append(makeLink('Open the festival in Google My Maps', data.googleFestivalMap));
+      }
+      section.append(googleLinks);
     }
     if (enabled('vendors')) {
       const marketFood = food.filter(item => item.street === 'North Pole Mainstreet');
