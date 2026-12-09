@@ -114,11 +114,6 @@
       "description": "Pink Lotus Boutique and My Eclectic Cottage"
     },
     {
-      "locationNumber": 2,
-      "name": "Dirty Doughnuts",
-      "description": "Doughnuts and baked goods"
-    },
-    {
       "locationNumber": 3,
       "name": "Phily Phasion",
       "description": "Sports apparel and accessories"
@@ -200,6 +195,12 @@
       "street": "North Pole Mainstreet",
       "name": "Three Little Birds Cafe",
       "description": "Café food and refreshments"
+    },
+    {
+      "locationNumber": 2,
+      "name": "Dirty Doughnuts",
+      "description": "Doughnuts and baked goods",
+      "street": "North Pole Mainstreet"
     },
     {
       "locationNumber": 17,
