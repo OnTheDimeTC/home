@@ -234,9 +234,24 @@ async function init() {
       mapList(section, maps.length ? maps : [{ title: 'Festival grounds' }], true);
       const googleLinks = make('div', '', 'map-links');
       googleLinks.append(makeLink('Find Timber Creek Park on Google Maps',
-        'https://www.google.com/maps/search/?api=1&query=Timber+Creek+Park%2C+1701+Chews+Landing+Road%2C+Blackwood%2C+NJ'));
+        'https://maps.app.goo.gl/5qSsFWfaJSRv2Vk86'));
       if (/^https:\/\/(?:www\.)?google\.com\/maps\/d\//i.test(data.googleFestivalMap || '')) {
         googleLinks.append(makeLink('Open the festival in Google My Maps', data.googleFestivalMap));
+        const mapId = new URL(data.googleFestivalMap).searchParams.get('mid');
+        if (mapId) {
+          const details = section.closest('details');
+          function loadFestivalMap() {
+            if (!details.open) return;
+            const frame = make('iframe', '', 'festival-map');
+            frame.title = 'Interactive Merriest Night festivities map';
+            frame.src = 'https://www.google.com/maps/d/u/0/embed?' +
+              new URLSearchParams({ mid: mapId, ehbc: '2E312F', noprof: '1' });
+            frame.allowFullscreen = true;
+            section.prepend(frame);
+            details.removeEventListener('toggle', loadFestivalMap);
+          }
+          details.addEventListener('toggle', loadFestivalMap);
+        }
       }
       section.append(googleLinks);
     }

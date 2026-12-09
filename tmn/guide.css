@@ -85,6 +85,7 @@ main { width: min(calc(100% - 2rem), 55rem); margin: 1.2rem auto 0; }
 input[type="search"] { min-height: 48px; width: 100%; border: 1px solid #778b7d; border-radius: .55rem; padding: .55rem .75rem; margin: .35rem 0; background: white; color: var(--ink); }
 .map-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
 .map-links p { flex-basis: 100%; }
+.festival-map { display: block; width: 100%; height: clamp(20rem, 55vh, 30rem); border: 0; border-radius: .55rem; }
 .map-description { margin-top: .65rem; }
 .cocoa { padding: .7rem .85rem; border-left: 4px solid #ae7933; background: #fbf3e1; margin-bottom: .8rem; }
 .race-mascot { width: 70px; height: 70px; object-fit: contain; float: right; margin: 0 0 .4rem .65rem; }
