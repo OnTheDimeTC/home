@@ -232,12 +232,30 @@ async function init() {
     if (enabled('program')) showProgram(items);
     if (enabled('maps')) {
       const section = addSection('maps', 'Festivities Maps', 'Festivities Maps');
-      mapList(section, maps.length ? maps : [{ title: 'Festival Grounds Map' }], true);
+      const graphic = make('div');
+      const interactive = make('div');
+      const grounds = maps[0];
+      const graphicUrl = grounds?.image && imageUrl(grounds.image);
+      if (graphicUrl) {
+        const enlarge = mapLink(grounds);
+        enlarge.className = 'grounds-preview';
+        enlarge.setAttribute('aria-label', 'Enlarge the festival grounds graphic');
+        const preview = make('img');
+        preview.alt = grounds.title;
+        preview.loading = 'lazy';
+        preview.src = graphicUrl;
+        enlarge.replaceChildren(preview);
+        graphic.append(enlarge);
+        if (grounds.description) graphic.append(make('p', grounds.description, 'map-description muted'));
+      } else {
+        mapList(graphic, grounds ? [grounds] : [{ title: 'Festival Grounds Map' }]);
+      }
+      section.append(graphic, interactive);
       const googleLinks = make('div', '', 'map-links');
-      googleLinks.append(makeLink('Find Timber Creek Park on Google Maps',
+      googleLinks.append(makeLink('Directions to Timber Creek Park',
         'https://maps.app.goo.gl/5qSsFWfaJSRv2Vk86'));
       if (/^https:\/\/(?:www\.)?google\.com\/maps\/d\//i.test(data.googleFestivalMap || '')) {
-        googleLinks.append(makeLink('View the interactive map in Google My Maps', data.googleFestivalMap));
+        const fullMap = makeLink('View the interactive map in Google My Maps', data.googleFestivalMap);
         const mapId = new URL(data.googleFestivalMap).searchParams.get('mid');
         if (mapId) {
           const details = section.closest('details');
@@ -248,12 +266,32 @@ async function init() {
             frame.src = 'https://www.google.com/maps/d/u/0/embed?' +
               new URLSearchParams({ mid: mapId, ehbc: '2E312F', noprof: '1' });
             frame.allowFullscreen = true;
-            section.prepend(frame);
+            interactive.prepend(frame);
             details.removeEventListener('toggle', loadFestivalMap);
           }
           details.addEventListener('toggle', loadFestivalMap);
+          if (graphicUrl) {
+            const controls = make('div', '', 'map-switch');
+            controls.setAttribute('role', 'group');
+            controls.setAttribute('aria-label', 'Festival map view');
+            const liveButton = make('button', 'View Interactive Map');
+            const graphicButton = make('button', 'View Festival Grounds Graphic');
+            function selectView(showGraphic) {
+              graphic.hidden = !showGraphic;
+              interactive.hidden = showGraphic;
+              graphicButton.setAttribute('aria-pressed', String(showGraphic));
+              liveButton.setAttribute('aria-pressed', String(!showGraphic));
+            }
+            liveButton.addEventListener('click', () => selectView(false));
+            graphicButton.addEventListener('click', () => selectView(true));
+            controls.append(liveButton, graphicButton);
+            section.prepend(controls);
+            selectView(false);
+          }
         }
+        interactive.append(fullMap);
       }
+      if (maps.length > 1) mapList(section, maps.slice(1));
       section.append(googleLinks);
     }
     if (enabled('vendors')) {
