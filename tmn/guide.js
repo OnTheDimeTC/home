@@ -139,8 +139,8 @@ function showProgram(items) {
     live.hidden = !state;
     if (!state) return;
     for (const [block, entries, heading, empty] of [
-      [now, state.now, 'Happening Now', 'No activity scheduled for this minute.'],
-      [next, state.next, 'Up Next', 'No more scheduled activities today.']
+      [now, state.now, 'Happening Now', 'No new activity is scheduled to begin this minute.'],
+      [next, state.next, 'Up Next', 'There are no further activities on today’s schedule.']
     ]) {
       const lines = entries.map(item => displayTime(item.start) + ' · ' + item.title).join('\n');
       const signature = lines || empty;
@@ -152,7 +152,7 @@ function showProgram(items) {
   update();
   setInterval(update, 1000);
   document.addEventListener('visibilitychange', update);
-  section.append(make('p', 'All times Eastern.', 'muted'), live,
+  section.append(make('p', 'All activities are listed in Eastern Time.', 'muted'), live,
     items.length ? eventRows(items) : make('p', 'Festival schedule coming soon.'));
 }
 
@@ -180,12 +180,13 @@ function vendorRows(items) {
 
 function showVendors(items) {
   const section = addSection('vendors', 'North Pole Mainstreet', 'Vendors');
-  const label = make('label', 'Search vendors', 'search-label');
+  section.append(make('p', 'Vendors are listed by booth number. Match the number to the festival grounds map to find a vendor on North Pole Mainstreet.'));
+  const label = make('label', 'Search the vendor directory', 'search-label');
   label.htmlFor = 'vendor-search';
   const input = make('input');
   input.type = 'search';
   input.id = label.htmlFor;
-  input.placeholder = 'Name, item, or location number';
+  input.placeholder = 'Search by vendor name, product, or booth number';
   const results = make('div');
   const count = make('p', '', 'muted');
   count.setAttribute('role', 'status');
@@ -197,7 +198,7 @@ function showVendors(items) {
       ? Number(query) === Number(item.locationNumber)
       : normalize([item.name, item.description].join(' ')).includes(query));
     count.textContent = query ? found.length + (found.length === 1 ? ' vendor found' : ' vendors found') : '';
-    results.replaceChildren(found.length ? vendorRows(found) : make('p', query ? 'No matching vendors.' : 'Vendor directory coming soon.'));
+    results.replaceChildren(found.length ? vendorRows(found) : make('p', query ? 'No vendors match your search. Try a product name or booth number.' : 'Vendor directory coming soon.'));
   };
   input.addEventListener('input', search);
   section.append(label, input, count, results);
@@ -231,12 +232,12 @@ async function init() {
     if (enabled('program')) showProgram(items);
     if (enabled('maps')) {
       const section = addSection('maps', 'Festivities Maps', 'Festivities Maps');
-      mapList(section, maps.length ? maps : [{ title: 'Festival grounds' }], true);
+      mapList(section, maps.length ? maps : [{ title: 'Festival Grounds Map' }], true);
       const googleLinks = make('div', '', 'map-links');
       googleLinks.append(makeLink('Find Timber Creek Park on Google Maps',
         'https://maps.app.goo.gl/5qSsFWfaJSRv2Vk86'));
       if (/^https:\/\/(?:www\.)?google\.com\/maps\/d\//i.test(data.googleFestivalMap || '')) {
-        googleLinks.append(makeLink('Open the festival in Google My Maps', data.googleFestivalMap));
+        googleLinks.append(makeLink('View the interactive map in Google My Maps', data.googleFestivalMap));
         const mapId = new URL(data.googleFestivalMap).searchParams.get('mid');
         if (mapId) {
           const details = section.closest('details');
@@ -263,7 +264,7 @@ async function init() {
       const section = addSection('food', 'Food & Refreshments', 'Food & Drinks');
       if (data.hotChocolate) {
         const callout = make('div', '', 'cocoa');
-        callout.append(make('strong', 'Complimentary hot chocolate'), make('p', data.hotChocolate));
+        callout.append(make('strong', 'Complimentary Hot Chocolate'), make('p', data.hotChocolate));
         section.append(callout);
       }
       section.append(food.length ? vendorRows(food) : make('p', 'Food information coming soon.'));
@@ -276,7 +277,7 @@ async function init() {
         section.append(mascot, make('p', data.raceNote));
       }
       const races = items.filter(item => item.race);
-      section.append(make('p', 'Race starts in Eastern Time.', 'muted'),
+      section.append(make('p', 'Race start times are listed in Eastern Time. Check the starting location for your race before you line up.', 'muted'),
         races.length ? eventRows(races) : make('p', 'Race start times coming soon.'));
       mapList(section, data.courseMaps?.length ? data.courseMaps : [{ title: 'Course maps' }], true);
     }

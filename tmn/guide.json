@@ -12,15 +12,15 @@
   "schedule": [
     {
       "start": "13:30",
-      "title": "Check-in and race-day registration opens",
+      "title": "Runner Check-In and Race-Day Registration",
       "location": "The Workshop · 22 Workshop Way",
-      "description": "Cash only. Bring exact change. 5K $40, Youth Mile $30, Mile Walk and Daisy’s Reindeer Run $25 each."
+      "description": "Please bring exact change for race-day registration. The fee is $40 for the 5K, $30 for the Youth Mile, and $25 each for the Mile Walk and Daisy’s Reindeer Run. Registration is cash only."
     },
     {
       "start": "14:30",
-      "title": "Holiday market opens for race participants",
+      "title": "Holiday Market Opens to Race Participants",
       "location": "North Pole Mainstreet",
-      "description": "Many vendors are cash only."
+      "description": "Many vendors accept cash only."
     },
     {
       "start": "15:00",
@@ -42,76 +42,76 @@
     },
     {
       "start": "15:30",
-      "title": "Hot chocolate and food service begins",
+      "title": "Food and Hot Chocolate Service Begins",
       "location": "North Pole Mainstreet and Workshop Way"
     },
     {
       "start": "15:30",
-      "title": "Holiday market opens to the public",
+      "title": "Holiday Market Opens to the Public",
       "location": "North Pole Mainstreet",
-      "description": "Many vendors are cash only."
+      "description": "Many vendors accept cash only."
     },
     {
       "start": "15:45",
-      "title": "Ornament crafting station opens",
+      "title": "Ornament Craft Station Opens",
       "location": "The Workshop · 22 Workshop Way"
     },
     {
       "start": "16:00",
-      "title": "Mini-games open",
+      "title": "Christmas Mini-Games Begin",
       "location": "North Pole Playground · 20 Snowday Boulevard"
     },
     {
       "start": "16:20",
-      "title": "Tree-lighting ceremony",
+      "title": "Tree Lighting Ceremony",
       "location": "The Workshop · 22 Workshop Way",
       "major": true
     },
     {
       "start": "16:30",
-      "title": "Awards ceremony",
+      "title": "Awards Ceremony",
       "location": "The Workshop · 22 Workshop Way",
       "major": true
     },
     {
       "start": "16:45",
-      "title": "Pavilion opens for eating, resting and gathering",
+      "title": "Pavilion Opens for Dining and Gathering",
       "location": "The Workshop · 22 Workshop Way"
     },
     {
       "start": "16:45",
-      "title": "Holiday craft activities",
+      "title": "Holiday Craft Activities",
       "location": "The Workshop · 22 Workshop Way"
     },
     {
       "start": "17:15",
-      "title": "Children’s book reading",
+      "title": "Children’s Book Reading",
       "location": "The Workshop · 22 Workshop Way"
     },
     {
       "start": "17:30",
-      "title": "Holiday movie screening begins",
+      "title": "Holiday Movie Screening",
       "location": "The Rotunda · 23 Rotunda Road"
     },
     {
       "start": "19:00",
-      "title": "Closing ceremony",
+      "title": "Closing Ceremony",
       "location": "The Workshop · 22 Workshop Way"
     }
   ],
   "googleFestivalMap": "https://www.google.com/maps/d/viewer?mid=1VhUqIqkc8WPV4A9OqAbAF2EGjCbOGdw",
   "festivalMaps": [
     {
-      "title": "Festival grounds",
+      "title": "Festival Grounds Map",
       "image": "/assets/uploads/tmn/festival-grounds.jpg",
-      "description": "The Workshop at 22 Workshop Way, The Rotunda at 23 Rotunda Road, and North Pole Playground at 20 Snowday Boulevard. Restrooms are at the rear of the pavilion at The Workshop. Photo spots are at the tree at The Workshop and the finish at The Rotunda."
+      "description": "Use the numbered locations on the map to find your way around the festival. The Workshop is at 22 Workshop Way, the Rotunda is at 23 Rotunda Road, and the North Pole Playground is at 20 Snowday Boulevard. You’ll find restrooms at the rear of the Workshop pavilion. For festival photos, visit the tree at the Workshop or the finish line at the Rotunda."
     }
   ],
   "vendors": [
     {
       "locationNumber": 1,
       "name": "Gardner Crafts",
-      "description": "Pink Lotus Boutique and My Eclectic Cottage"
+      "description": "Find Pink Lotus Boutique and My Eclectic Cottage at this booth."
     },
     {
       "locationNumber": 3,
@@ -121,7 +121,7 @@
     {
       "locationNumber": 4,
       "name": "Finger Knitting With Love",
-      "description": "Finger knitting"
+      "description": "Finger-knit crafts"
     },
     {
       "locationNumber": 5,
@@ -146,12 +146,12 @@
     {
       "locationNumber": 9,
       "name": "The Crafting Crow",
-      "description": "Crochet"
+      "description": "Crocheted crafts"
     },
     {
       "locationNumber": 10,
       "name": "Kelly’s BBQ Sauce",
-      "description": "BBQ sauce"
+      "description": "Barbecue sauce"
     },
     {
       "locationNumber": 11,
@@ -215,13 +215,13 @@
       "description": "Coffee"
     }
   ],
-  "hotChocolate": "Every registered participant receives one complimentary specialty hot chocolate with their bib.",
-  "raceNote": "Wear your best holiday apparel for Daisy’s Dashing Dress-Up Contest!",
+  "hotChocolate": "Each race bib includes one complimentary cup of specialty hot chocolate. See the Festival Program for the start of food and beverage service.",
+  "raceNote": "Dressing up for Daisy’s Dashing Dress-Up Contest? Wear your favorite holiday outfit on race day.",
   "courseMaps": [
     {
-      "title": "5K course map",
+      "title": "5K Course Map",
       "image": "/assets/uploads/tmn/course.jpg",
-      "description": "Start at 17 North Pole Mainstreet. Follow green for the first counterclockwise pavement loop, red clockwise toward the woods, orange then cyan for the two woods loops, white for the second counterclockwise pavement loop, and blue for the finish loop."
+      "description": "The 5K starts at 17 North Pole Mainstreet. Follow the green route counterclockwise around the paved loop, then follow the red route clockwise toward the woods. In the woods, follow the orange loop first and the cyan loop second. Back on the pavement, follow the white loop counterclockwise, then take the blue loop counterclockwise to the finish."
     }
   ]
 }
