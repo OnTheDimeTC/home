@@ -178,9 +178,8 @@ function vendorRows(items) {
   return list;
 }
 
-function showVendors(items, map) {
+function showVendors(items) {
   const section = addSection('vendors', 'North Pole Mainstreet', 'Vendors');
-  if (map) section.append(mapLink(map, 'Open North Pole Mainstreet map'));
   const label = make('label', 'Search vendors', 'search-label');
   label.htmlFor = 'vendor-search';
   const input = make('input');
@@ -243,7 +242,7 @@ async function init() {
     }
     if (enabled('vendors')) {
       const marketFood = food.filter(item => item.street === 'North Pole Mainstreet');
-      showVendors([...(data.vendors || []), ...marketFood], enabled('maps') && maps.find(map => map.mainstreet));
+      showVendors([...(data.vendors || []), ...marketFood]);
     }
     if (enabled('food')) {
       const section = addSection('food', 'Food & Refreshments', 'Food & Drinks');

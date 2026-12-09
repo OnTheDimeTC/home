@@ -105,12 +105,6 @@
       "title": "Festival grounds",
       "image": "/assets/uploads/tmn/festival-grounds.jpg",
       "description": "The Workshop at 22 Workshop Way, The Rotunda at 23 Rotunda Road, and North Pole Playground at 20 Snowday Boulevard. Restrooms are at the rear of the pavilion at The Workshop. Photo spots are at the tree at The Workshop and the finish at The Rotunda."
-    },
-    {
-      "title": "North Pole Mainstreet",
-      "image": "/assets/uploads/tmn/north-pole-mainstreet.jpg",
-      "description": "Detail from the festival grounds map. See the vendor directory for assigned numbers.",
-      "mainstreet": true
     }
   ],
   "vendors": [

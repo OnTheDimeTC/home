@@ -278,9 +278,6 @@ content:
           - name: description
             label: "Text directions or map description"
             type: text
-          - name: mainstreet
-            label: "Use for the North Pole Mainstreet shortcut"
-            type: boolean
       - name: vendors
         label: "North Pole Mainstreet vendors"
         type: object
