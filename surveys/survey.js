@@ -11,7 +11,7 @@ const client = createClient(API, KEY, {
 const app = document.querySelector('#app');
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch]);
-const types = { text:'Short answer', textarea:'Long answer', email:'Email', number:'Number', date:'Date', radio:'Multiple choice', select:'Dropdown', checkbox:'Checkboxes', rating:'Rating (1–5)' };
+const types = { text:'Short answer', textarea:'Long answer', email:'Email', number:'Number', date:'Date', radio:'Multiple choice', select:'Dropdown', checkbox:'Checkboxes', rating:'Rating (1–5)', matrix:'Rating Matrix' };
 const choiceTypes = new Set(['radio','select','checkbox']);
 const passwordErrors = { unavailable:'This survey is closed or the link is no longer available.', password_required:'Enter the password to open this survey.', incorrect_password:'The survey password is incorrect.', try_later:'Too many incorrect attempts. Please try again in a few minutes.' };
 
@@ -64,11 +64,71 @@ function passwordGate(error) {
   });
 }
 
+function matrixField(q) {
+  const labels = ['Poor','Fair','Good','Very good','Excellent','N/A'];
+  const values = [1,2,3,4,5,'N/A'];
+  return `<p class="hint">Choose one per row. 1 = Poor, 5 = Excellent. Choose N/A if it doesn’t apply.</p>
+    <div class="matrix-line matrix-head" aria-hidden="true"><span>Category</span>${labels.map(l=>`<span>${l}</span>`).join('')}</div>
+    ${q.options.map((row,i)=>`<div class="matrix-line" role="group" aria-label="${esc(row)}"><strong>${esc(row)}</strong>
+      ${values.map((v,j)=>`<label title="${labels[j]}"><small>${v}</small><input type="radio" aria-label="${esc(row)} — ${labels[j]}" name="${esc(q.id)}.${i}" value="${v}" ${q.required?'required':''}></label>`).join('')}</div>`).join('')}`;
+}
+
+function matrixAnswer(q,data) {
+  const entries = [];
+  for (const [i,row] of q.options.entries()) {
+    const v = data.get(`${q.id}.${i}`);
+    if (v !== null) entries.push([row,v==='N/A'?v:Number(v)]);
+  }
+  return entries.length ? Object.fromEntries(entries) : null;
+}
+
+function responseFields(row) {
+  return row.questions.flatMap(q => {
+    const answer = row.answers?.[q.id];
+    if (q.type !== 'matrix') return [{key:q.id,label:q.label,value:answerText(answer)}];
+    return q.options.map(category=>({
+      key:JSON.stringify([q.id,category]), label:`${q.label} — ${category}`,
+      value:answer && Object.hasOwn(answer,category)?answer[category]:''
+    }));
+  });
+}
+
+function matrixSummary(survey,rows) {
+  const groups = new Map();
+  for (const record of [survey,...rows]) {
+    for (const q of record.questions) {
+      if (q.type !== 'matrix') continue;
+      if (!groups.has(q.id)) groups.set(q.id,{title:q.label,stats:new Map()});
+      const {stats} = groups.get(q.id);
+      for (const row of q.options) {
+        if (!stats.has(row)) stats.set(row,{sum:0,n:0,na:0});
+        const stat = stats.get(row);
+        const v = record.answers?.[q.id]?.[row];
+        if (typeof v==='number') { stat.sum+=v; stat.n++; }
+        else if (v==='N/A') stat.na++;
+      }
+    }
+  }
+  return [...groups.values()].map(({title,stats})=>`<section class="matrix-summary"><h3>${esc(title)}</h3>
+    <p class="hint">Average out of 5 across all responses. N/A and skipped rows are excluded.</p>
+    ${[...stats].map(([row,s])=>`<div><strong>${esc(row)}</strong><span>${s.n?(s.sum/s.n).toFixed(2)+' / 5':'—'} · ${s.n} rated · ${s.na} N/A</span></div>`).join('')}</section>`).join('');
+}
+
+async function allResponses(id,first) {
+  const rows = new Map();
+  for (let offset=0;;offset+=100) {
+    const page = offset===0 && first ? first : await rpc('otd_survey_admin_responses',{p_id:id,p_offset:offset});
+    for (const row of page) rows.set(row.id,row);
+    if (page.length<100) return [...rows.values()];
+  }
+}
+
 function questionMarkup(q) {
   const name = esc(q.id);
   const required = q.required ? ' required' : '';
   let field;
-  if (q.type === 'textarea') {
+  if (q.type === 'matrix') field = matrixField(q);
+  else if (q.type === 'textarea') {
     field = `<textarea name="${name}" rows="4" maxlength="4000"${required}></textarea>`;
   } else if (q.type === 'select') {
     field = `<select name="${name}"${required}><option value="">Choose an option</option>${q.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
@@ -94,7 +154,7 @@ function renderRespondent(survey) {
     const data = new FormData(event.currentTarget);
     const answers = {};
     for (const q of survey.questions) {
-      const value = q.type === 'checkbox' ? data.getAll(q.id) : data.get(q.id);
+      const value = q.type === 'matrix' ? matrixAnswer(q,data) : q.type === 'checkbox' ? data.getAll(q.id) : data.get(q.id);
       if (q.required && (value == null || value === '' || (Array.isArray(value) && value.length === 0))) {
         message('response-error', 'Please answer: ' + q.label);
         return;
@@ -243,7 +303,8 @@ function renderQuestions() {
       <button class="quiet" type="button" data-move="1" aria-label="Move question down" ${index===questionDraft.length-1?'disabled':''}>↓</button>
       <button class="quiet" type="button" data-remove ${questionDraft.length===1?'disabled':''}>Remove</button></div></div>
     <div class="editor-row"><label class="field">Question<input class="q-label" required maxlength="300" value="${esc(q.label)}"></label><label class="field">Answer type<select class="q-type">${Object.entries(types).map(([value,label])=>`<option value="${value}" ${q.type===value?'selected':''}>${label}</option>`).join('')}</select></label></div>
-    <label class="field" ${choiceTypes.has(q.type)?'':'hidden'}>Options (one per line)<textarea class="q-options" rows="3">${esc((q.options||[]).join('\n'))}</textarea></label>
+    <label class="field" ${choiceTypes.has(q.type)||q.type==='matrix'?'':'hidden'}>${q.type==='matrix'?'Categories (one per line, 2–30)':'Options (one per line)'}<textarea class="q-options" rows="3">${esc((q.options||[]).join('\n'))}</textarea></label>
+    ${q.type==='matrix'?'<p class="hint">Poor · Fair · Good · Very good · Excellent · N/A. Required means every row must have a selection.</p>':''}
     <label class="checkbox"><input type="checkbox" class="q-required" ${q.required?'checked':''}> Required</label></div>`).join('');
   $('questions').querySelectorAll('.question-editor').forEach((card,index) => {
     card.querySelector('.q-type').onchange = () => { collectQuestions(); renderQuestions(); };
@@ -259,7 +320,7 @@ async function saveForm(event) {
   event.preventDefault();
   collectQuestions();
   for (const q of questionDraft) {
-    if (choiceTypes.has(q.type) && (q.options.length<2 || q.options.length>30 || new Set(q.options).size!==q.options.length)) {
+    if ((choiceTypes.has(q.type)||q.type==='matrix') && (q.options.length<2 || q.options.length>30 || new Set(q.options).size!==q.options.length)) {
       return message('editor-message','Enter 2–30 distinct options for '+q.label+'.');
     }
   }
@@ -293,7 +354,7 @@ async function showResponses(id, page = 0) {
   const responseCount = current.response_count;
   $('workspace').innerHTML = `<div class="heading"><div><p class="eyebrow">RESPONSES</p><h2>${esc(current.title)}</h2><p>${responseCount} response${responseCount===1?'':'s'}</p></div>
     <div class="actions"><button id="edit" class="secondary">Edit survey</button><button id="refresh-responses" class="secondary">Refresh</button><button id="export" class="primary">Export CSV</button></div></div>
-    <div id="result-message" role="alert" hidden></div><div id="response-list" class="loading">Loading responses…</div><div id="pagination" class="actions"></div>`;
+    <div id="result-message" role="alert" hidden></div><div id="matrix-summary"></div><div id="response-list" class="loading">Loading responses…</div><div id="pagination" class="actions"></div>`;
   $('edit').onclick = () => editForm(id);
   $('refresh-responses').onclick = async () => {
     try { forms = await rpc('otd_survey_admin_list'); await showResponses(id); }
@@ -304,10 +365,14 @@ async function showResponses(id, page = 0) {
     const rows = await rpc('otd_survey_admin_responses',{p_id:id,p_offset:page*100});
     if (request !== responseRequest) return;
     $('response-list').className = '';
-    $('response-list').innerHTML = rows.length ? rows.map(row => `<article class="result-card"><time>${esc(new Date(row.submitted_at).toLocaleString())}</time><dl>${row.questions.map(q=>`<dt>${esc(q.label)}</dt><dd>${esc(answerText(row.answers[q.id])||'—')}</dd>`).join('')}</dl></article>`).join('') : '<div class="empty">No responses have been submitted yet.</div>';
+    $('response-list').innerHTML = rows.length ? rows.map(row => `<article class="result-card"><time>${esc(new Date(row.submitted_at).toLocaleString())}</time><dl>${responseFields(row).map(q=>`<dt>${esc(q.label)}</dt><dd>${esc(q.value||'—')}</dd>`).join('')}</dl></article>`).join('') : '<div class="empty">No responses have been submitted yet.</div>';
     $('pagination').innerHTML = `<button class="secondary" id="prev-page" ${page===0?'disabled':''}>Previous</button><button class="secondary" id="next-page" ${rows.length<100?'disabled':''}>Next</button><span class="hint">Page ${page+1}</span>`;
     $('prev-page').onclick = () => showResponses(id,responsePage-1);
     $('next-page').onclick = () => showResponses(id,responsePage+1);
+    if (current.questions.some(q=>q.type==='matrix') || rows.some(r=>r.questions.some(q=>q.type==='matrix'))) {
+      const all = await allResponses(id,page===0?rows:null);
+      if (request===responseRequest) $('matrix-summary').innerHTML = matrixSummary(current,all);
+    }
   } catch (err) { if(request===responseRequest) message('result-message',err.message); }
 }
 
@@ -321,16 +386,15 @@ async function exportResponses(id,button) {
   button.disabled = true;
   try {
     const survey = forms.find(f=>f.id===id);
-    const rows = [];
-    for (let offset=0;;offset+=100) {
-      const page = await rpc('otd_survey_admin_responses',{p_id:id,p_offset:offset});
-      rows.push(...page);
-      if (page.length<100) break;
-    }
-    const questions = new Map(survey.questions.map(q=>[q.id,q.label]));
-    for (const row of rows) for (const q of row.questions) if(!questions.has(q.id)) questions.set(q.id,q.label);
+    const rows = await allResponses(id);
+    const questions = new Map(responseFields(survey).map(f=>[f.key,f.label]));
+    const records = rows.map(row=>{
+      const fields = responseFields(row);
+      for (const f of fields) if (!questions.has(f.key)) questions.set(f.key,f.label);
+      return new Map(fields.map(f=>[f.key,f.value]));
+    });
     const columns = [...questions.keys()];
-    const csv = [['Submitted at',...questions.values()],...rows.map(r=>[r.submitted_at,...columns.map(q=>answerText(r.answers[q]))])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+    const csv = [['Submitted at',...questions.values()],...rows.map((r,i)=>[r.submitted_at,...columns.map(key=>records[i].get(key))])].map(row=>row.map(csvCell).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
     const link = document.createElement('a'); link.href=url; link.download=(survey.title.replace(/[^a-z0-9]+/gi,'-')||'survey')+'-responses.csv';
     link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -354,4 +418,3 @@ async function start() {
 }
 
 start().catch(error=>center('Unable to load surveys',error.message,true));
-
