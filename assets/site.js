@@ -1,3 +1,25 @@
+function addSurveyLinks() {
+  for (const selector of ['#nav', '.cta']) {
+    const area = document.querySelector(selector);
+    const contact = area?.querySelector('a[href="contact"], a[href="/contact/"], a[href="/contact"]');
+    if (!contact || area.querySelector('a[href="/surveys/"]')) continue;
+    const link = document.createElement('a');
+    link.href = '/surveys/';
+    link.textContent = 'Surveys';
+    if (selector === '.cta') {
+      link.className = 'btn outline';
+      const buttons = document.createElement('div');
+      buttons.style.cssText = 'display:flex;justify-content:center;flex-wrap:wrap;gap:12px';
+      contact.before(buttons);
+      buttons.append(contact, link);
+    } else {
+      contact.before(link);
+    }
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSurveyLinks);
+else addSurveyLinks();
+
 function festivalActions(name, registration) {
   if (String(name || '').trim().toLowerCase() !== 'the merriest night') return registration;
   return `<div class="buttons" style="margin:0">${registration}<a class="btn orange" href="https://onthedimetiming.com/tmn/">View Festival Program</a></div>`;
