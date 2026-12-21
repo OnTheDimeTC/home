@@ -13,7 +13,7 @@ function addSurveyLinks() {
       contact.before(buttons);
       buttons.append(contact, link);
     } else {
-      contact.before(link);
+      contact.after(link);
     }
   }
 }
