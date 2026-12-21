@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081a35">
+  <title>Surveys | On The Dime Timing Co.</title>
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="./survey.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/assets/favicon.png" alt=""><span>ON THE DIME <strong>TIMING CO.</strong></span></a>
+    <a class="toplink" href="/surveys/?admin=1" id="admin-link">Survey dashboard <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="app" class="shell" aria-live="polite">
+    <section class="panel loading">Loading surveys…</section>
+  </main>
+  <footer><a href="/">On The Dime Timing Co.</a><span>Surveys &amp; Forms</span></footer>
+  <template id="public-home">
+    <section class="panel centered">
+      <p class="eyebrow">ON THE DIME TIMING</p>
+      <h1>Surveys &amp; Forms</h1>
+      <p>Use the survey link you received to open your form. If it is password-protected, you will be asked for the password.</p>
+      <a class="button secondary" href="/">Return to OTD</a>
+    </section>
+  </template>
+  <script type="module" src="./survey.js"></script>
+</body>
+</html>
+
