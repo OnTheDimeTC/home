@@ -6,12 +6,19 @@
   <meta name="theme-color" content="#081a35">
   <title>Surveys | On The Dime Timing Co.</title>
   <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="./survey.css?v=matrix1">
+  <link rel="stylesheet" href="./survey.css?v=otd2">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/"><img src="/assets/favicon.png" alt=""><span>ON THE DIME <strong>TIMING CO.</strong></span></a>
-    <a class="toplink" href="/surveys/?admin=1" id="admin-link">Survey dashboard <span aria-hidden="true">↗</span></a>
+    <div class="survey-tools">
+      <a href="/"><span aria-hidden="true">←</span> Back to Home</a>
+      <a href="/surveys/?admin=1" id="admin-link">Survey dashboard <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="brand" href="/surveys/">
+      <img src="/assets/logo.png" alt="" width="64" height="64">
+      <span><span class="brand-kicker">On The Dime Timing Co.</span>
+      <strong>Surveys <span>&amp; Forms</span></strong></span>
+    </a>
   </header>
   <main id="app" class="shell" aria-live="polite">
     <section class="panel loading">Loading surveys…</section>
@@ -19,9 +26,7 @@
   <footer><a href="/">On The Dime Timing Co.</a><span>Surveys &amp; Forms</span></footer>
   <template id="public-home">
     <section class="panel">
-      <p class="eyebrow">ON THE DIME TIMING</p>
-      <h1>Surveys &amp; Forms</h1>
-      <p>Choose a survey below to get started.</p>
+      <h1>Available surveys</h1>
       <div id="public-surveys" class="survey-list">Loading surveys…</div>
     </section>
   </template>
