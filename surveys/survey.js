@@ -262,7 +262,7 @@ function editForm(id) {
     <div class="lock-box"><h3>Access settings</h3><label class="checkbox"><input type="checkbox" id="locked" ${current?.locked?'checked':''}> Require a survey password</label>
       <div id="password-field"><label class="field">${current?.locked?'Change survey password (optional)':'Survey password'}<input type="password" id="survey-password" minlength="8" maxlength="72" autocomplete="new-password"></label><p class="hint">Share the password separately with people who should fill out the form. Leave blank to keep the existing password.</p></div>
       <label class="checkbox"><input type="checkbox" id="enabled" ${current?.enabled?'checked':''}> Allow responses (publish survey)</label>
-      <p class="hint">You can save a draft and publish it when ready.</p>
+      <p class="hint">Published surveys appear on the Surveys page. Password-protected surveys show their title and require a password to open.</p>
     </div><div id="editor-message" role="alert" hidden></div><div class="actions"><button class="primary" type="submit">Save survey</button>${current?.enabled?`<a class="button secondary" href="${esc(surveyURL(current))}" target="_blank" rel="noopener">Open public survey ↗</a>`:''}</div></form>`;
   if (current) {
     $('responses').onclick = () => showResponses(current.id);
@@ -414,6 +414,19 @@ async function start() {
     if (session) await loadDashboard(); else renderLogin();
   } else {
     app.replaceChildren($('public-home').content.cloneNode(true));
+    const list = $('public-surveys');
+    try {
+      const surveys = await rpc('otd_survey_directory');
+      if (!surveys.length) {
+        list.textContent = 'There are no open surveys right now. Please check back later.';
+        return;
+      }
+      list.innerHTML = surveys.map(form => `<a class="survey-row" style="text-decoration:none" href="${esc(surveyURL(form))}">
+        <strong>${esc(form.title)}</strong><span>${form.locked?'Password required · ':''}Open survey →</span>
+      </a>`).join('');
+    } catch {
+      list.innerHTML = 'We couldn’t load the surveys. <a href="/surveys/">Try again</a>';
+    }
   }
 }
 
