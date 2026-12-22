@@ -4,18 +4,38 @@
     "email": "Onthedimetc@yahoo.com",
     "phone": "856-434-1614",
     "owner": "Jacob Marino",
-    "instagram": "https://www.instagram.com/onthedimetiming/",
-    "facebook": ""
+    "instagram": "https://www.instagram.com/onthedimetiming/"
   },
   "featuredRaces": [
     {
       "title": "The Merriest Night",
-      "tag": "December 13, 2026 • Timber Creek Park",
+      "tag": "December 13, 2027 • Location TBA",
       "description": "A festive evening of running and holiday celebration, featuring a 5K Run, Mile Walk/Run, and Daisy’s Reindeer Run. Register before December 1 for free race swag at packet pickup. Enjoy complimentary cocoa, holiday music, crafts, food, North Pole Main Street, and more.",
-      "image": "assets/merriest-banner.png",
       "link": "https://runsignup.com/Race/NJ/Blackwood/TheMerriestNight"
+    },
+    {
+      "title": "Summer Race Series"
     }
   ],
+  "news": {
+    "eyebrow": "WHAT'S NEW",
+    "heading": "OTD V3 Is Here",
+    "intro": "We're proud to announce updates to the DaisyTech Timing System.",
+    "items": [
+      {
+        "title": "OTD Live V2",
+        "description": "A custom results site with Upcoming, Live, and Past race views. Upcoming participants load automatically ahead of race day, with seed times and PRs where MileSplit data is available."
+      },
+      {
+        "title": "Race Platform Integration",
+        "description": "Our Bridge App integrates RunSignup and MileSplit workflows for registration imports, check-ins, scoring, and official results publishing."
+      },
+      {
+        "title": "Timing System Improvements",
+        "description": "Updated OTD timer web app with custom starting sounds and additional safeguards."
+      }
+    ]
+  },
   "results": {
     "live": {
       "embedUrl": "https://onthedimetc.github.io/live/",
@@ -123,25 +143,6 @@
         "name": "Premium finish",
         "price": "$200",
         "detail": "13-foot inflatable finish arch. Other banners, signs and finish-line options available."
-      }
-    ]
-  },
-  "news": {
-    "eyebrow": "WHAT'S NEW",
-    "heading": "OTD V3 Is Here",
-    "intro": "We're proud to announce updates to the DaisyTech Timing System.",
-    "items": [
-      {
-        "title": "OTD Live V2",
-        "description": "A custom results site with Upcoming, Live, and Past race views. Upcoming participants load automatically ahead of race day, with seed times and PRs where MileSplit data is available."
-      },
-      {
-        "title": "Race Platform Integration",
-        "description": "Our Bridge App integrates RunSignup and MileSplit workflows for registration imports, check-ins, scoring, and official results publishing."
-      },
-      {
-        "title": "Timing System Improvements",
-        "description": "Updated OTD timer web app with custom starting sounds and additional safeguards."
       }
     ]
   }
