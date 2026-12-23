@@ -20,6 +20,7 @@ content:
             summary: "{name}"
         fields:
           - { name: name, label: Race name, type: string, required: true }
+          - { name: visible, label: Show on Events page, type: boolean, default: true }
           - { name: eyebrow, label: Small heading, type: string }
           - { name: headline, label: Large heading, type: string }
           - { name: date, label: Race date, type: string }
@@ -68,6 +69,7 @@ content:
             summary: "{title}"
         fields:
           - { name: title, label: Race name, type: string }
+          - { name: visible, label: Show on Featured Races, type: boolean, default: true }
           - { name: tag, label: Date and location, type: string }
           - { name: description, label: Description, type: text }
           - { name: image, label: Race logo or banner, type: image }

@@ -7,7 +7,7 @@ const themeFor=r=>['otd','holiday','custom'].includes(r?.colorTheme)?r.colorThem
 const styleFor=r=>(themeFor(r)==='custom'?[['headingColor','--race-heading'],['textColor','--race-text'],['accentColor','--race-accent']]:[]).concat([['buttonColor','--race-button'],['buttonTextColor','--race-button-text']]).filter(([k])=>/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(r?.[k]||'')).map(([k,v])=>v+':'+r[k]).join(';');
 const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
 fetch(new URL('events.json',document.baseURI),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('events.json not available');return r.json()}).then(data=>{
- const races=Array.isArray(data.races)?data.races:[];
+ const races=Array.isArray(data.races)?data.races.filter(r=>r.visible!==false):[];
  if(!races.length){list.innerHTML='<p>No races are currently listed. Check back soon!</p>';return}
  list.innerHTML=races.map(r=>{
  const image=safeUrl(r.image),link=safeUrl(r.link);

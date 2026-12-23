@@ -9,6 +9,7 @@
   "featuredRaces": [
     {
       "title": "The Merriest Night",
+      "visible": false,
       "tag": "December 13, 2027 • Location TBA",
       "description": "A festive evening of running and holiday celebration, featuring a 5K Run, Mile Walk/Run, and Daisy’s Reindeer Run. Register before December 1 for free race swag at packet pickup. Enjoy complimentary cocoa, holiday music, crafts, food, North Pole Main Street, and more.",
       "link": "https://runsignup.com/Race/NJ/Blackwood/TheMerriestNight"

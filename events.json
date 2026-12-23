@@ -2,6 +2,7 @@
   "races": [
     {
       "name": "The Merriest Night",
+      "visible": false,
       "eyebrow": "THE MERRIEST NIGHT",
       "headline": "A Night Full Of Holiday Magic",
       "date": "December 13, 2026",
