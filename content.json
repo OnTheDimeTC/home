@@ -19,20 +19,13 @@
   ],
   "news": {
     "eyebrow": "WHAT'S NEW",
-    "heading": "OTD V3 Is Here",
-    "intro": "We're proud to announce updates to the DaisyTech Timing System.",
+    "heading": "We're Hard at Work!",
+    "intro": "Keep your eyes peeled; were developing Daisy-Tech V4 and expect to launch by January 1, 2027! ",
     "items": [
       {
-        "title": "OTD Live V2",
-        "description": "A custom results site with Upcoming, Live, and Past race views. Upcoming participants load automatically ahead of race day, with seed times and PRs where MileSplit data is available."
-      },
-      {
-        "title": "Race Platform Integration",
-        "description": "Our Bridge App integrates RunSignup and MileSplit workflows for registration imports, check-ins, scoring, and official results publishing."
-      },
-      {
-        "title": "Timing System Improvements",
-        "description": "Updated OTD timer web app with custom starting sounds and additional safeguards."
+        "title": "Who's This?",
+        "image": "/assets/uploads/DaisyTech Garden House with Duncan.png",
+        "description": "Is that a new member to the Dime family? Daisy-Tech V4: Coming 2027"
       }
     ]
   },
