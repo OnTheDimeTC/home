@@ -15,7 +15,8 @@
       "link": "https://runsignup.com/Race/NJ/Blackwood/TheMerriestNight"
     },
     {
-      "title": "Summer Race Series"
+      "title": "Summer Race Series",
+      "visible": false
     }
   ],
   "news": {
